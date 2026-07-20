@@ -20,7 +20,8 @@ export default function HomePage() {
         <div className="hero-media">
           <div className="hero-ph">
             <Media
-              media="video/hero-mabrur.mp4"
+              src="/video/hero-mabrur.mp4"
+              poster="/img/hero/hero-mabrur-poster.jpg"
               type="video"
               ratio="16/9"
               tag="HERO VIDEO 8s, Veo Lite. Footage Masjidil Haram / Kaaba di fajr, golden hour, jamaah tawaf pelan, hushed devotional. 16:9. (R15, animated-poster fallback on this still bila mp4 belum ada.)"

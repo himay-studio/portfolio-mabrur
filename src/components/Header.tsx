@@ -68,13 +68,12 @@ export default function Header() {
     <div className={`header-shell${scrolled ? " scrolled" : ""}`}>
       <div className="header-bar">
         <Link href="/" className="brand-logo" aria-label="Mabrur Umroh & Haji, beranda">
-          {/* Stage 3 wires /img/logo-mabrur-horizontal.png; fallback lockup keeps it functional */}
-          <span className="brand-fallback">
-            <span className="mihrab" aria-hidden="true">&#9770;</span>
-            <span>
-              Mabrur
-              <small>Umroh &amp; Haji</small>
-            </span>
+          {/* Stage 3: real logo mark on disk + CSS wordmark (no AI text rendering risk) */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- plain <img> per static-export stack convention */}
+          <img className="brand-mark" src="/img/logo-mark.png" alt="" width={44} height={44} />
+          <span className="brand-word">
+            Mabrur
+            <small>Umroh &amp; Haji</small>
           </span>
         </Link>
 
