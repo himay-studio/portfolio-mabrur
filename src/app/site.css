@@ -169,6 +169,18 @@ img{ max-width:100%; display:block; }
 .mega-foot{ margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--line); font-size:.82rem; color:var(--ink-soft); display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
 .mega-foot a{ color:var(--brand-deep); font-weight:700; }
 
+/* R32: on desktop (>=1025px) mega-menus also open on HOVER, in addition to
+   the click/focus/keyboard open above. Hover is impossible on touch, so it
+   is scoped to desktop only; on mobile the drawer (below) is used instead. */
+@media (min-width:1025px){
+  .has-drop:hover .mega,
+  .has-drop:focus-within .mega{ grid-template-rows:1fr; opacity:1; visibility:visible; }
+  .has-drop:hover .chev,
+  .has-drop:focus-within .chev{ transform:rotate(180deg); }
+  .has-drop:hover .mega.grow-center,
+  .has-drop:focus-within .mega.grow-center{ transform:translateX(-50%); }
+}
+
 /* MOBILE drawer */
 .header-burger{ display:none; background:none; border:0; padding:.4rem; cursor:pointer; color:var(--ink); }
 .header-drawer{ display:none; }
