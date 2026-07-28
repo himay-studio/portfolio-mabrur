@@ -162,7 +162,7 @@ export default async function PaketDetailPage({ params }: { params: Promise<{ sl
                       <article key={i} className="review-card">
                         <span className="stars">{Array.from({ length: 5 }).map((_, s) => <span key={s}>{s < t.bintang ? "\u2605" : "\u2606"}</span>)}</span>
                         <p className="rc-quote" style={{ fontSize: ".9rem" }}>&ldquo;{t.quote}&rdquo;</p>
-                        <div style={{ fontSize: ".82rem", color: "var(--ink-soft)" }}>&#8212; {t.nama}, {t.kota}</div>
+                        <div style={{ fontSize: ".82rem", color: "var(--ink-soft)" }}>{t.nama}, {t.kota}</div>
                       </article>
                     ))}
                   </div>

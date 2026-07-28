@@ -12,9 +12,14 @@ const Chevron = () => (
   </svg>
 );
 
-/** R16 + R16.1: dropdown opens on click AND focus, closes on Escape + outside-click,
- *  keyboard navigable, viewport-aware panel positioning (leftmost grows right,
- *  rightmost grows left, middle centres, every panel clamped to viewport). */
+/** R16 + R16.1 + R32 + R60: dropdown toggles open/closed on click (native Enter/Space too),
+ *  additionally opens on desktop hover (R32, pure CSS), closes on Escape + outside-click,
+ *  viewport-aware panel positioning (leftmost grows right, rightmost grows left, middle
+ *  centres, every panel clamped to viewport). The trigger button does NOT open on focus
+ *  (R60): pairing an onFocus opener with an onClick toggler double-fires on every real
+ *  click (focus opens, then click immediately toggles it shut), leaving aria-expanded
+ *  desynced from what CSS hover/focus-within renders. aria-expanded now tracks the same
+ *  "open" state that drives the panel's visibility class. */
 export default function Header() {
   const pathname = usePathname();
   const [openDrop, setOpenDrop] = useState<string | null>(null);
@@ -86,7 +91,6 @@ export default function Header() {
               aria-haspopup="true"
               aria-expanded={openDrop === "paket"}
               onClick={() => toggleDrop("paket")}
-              onFocus={() => setOpenDrop("paket")}
             >
               Paket <Chevron />
             </button>
@@ -128,7 +132,6 @@ export default function Header() {
               aria-haspopup="true"
               aria-expanded={openDrop === "jadwal"}
               onClick={() => toggleDrop("jadwal")}
-              onFocus={() => setOpenDrop("jadwal")}
             >
               Jadwal <Chevron />
             </button>
@@ -167,7 +170,6 @@ export default function Header() {
               aria-haspopup="true"
               aria-expanded={openDrop === "bantuan"}
               onClick={() => toggleDrop("bantuan")}
-              onFocus={() => setOpenDrop("bantuan")}
             >
               Bantuan <Chevron />
             </button>

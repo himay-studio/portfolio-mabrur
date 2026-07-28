@@ -18,6 +18,21 @@ export default function JadwalPage() {
     return all.filter((k) => k.iso === tanggal);
   }, [tanggal]);
 
+  const grouped = useMemo(() => {
+    const groups: { key: string; label: string; items: typeof filtered }[] = [];
+    for (const k of filtered) {
+      const key = k.iso.slice(0, 7);
+      let g = groups.find((x) => x.key === key);
+      if (!g) {
+        const label = new Date(k.iso + "T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+        g = { key, label, items: [] };
+        groups.push(g);
+      }
+      g.items.push(k);
+    }
+    return groups;
+  }, [filtered]);
+
   return (
     <div className="wrap" style={{ paddingBottom: "clamp(3.5rem,7vw,6rem)" }}>
       <section className="pagehero" style={{ background: "transparent", color: "var(--ink)", borderBottom: 0 }}>
@@ -48,26 +63,31 @@ export default function JadwalPage() {
           <p className="lead">Pilih tanggal lain atau lihat semua jadwal.</p>
         </div>
       ) : (
-        <div className="grid2 reveal" style={{ gap: "1rem" }}>
-          {filtered.map((k, i) => {
-            const p = paketList.find((x) => x.slug === k.paketSlug);
-            if (!p) return null;
-            return (
-              <Link key={i} href={`/paket/${p.slug}`} className="card" style={{ display: "grid", gridTemplateColumns: "120px 1fr", overflow: "hidden" }}>
-                <Media media={`img/paket/${p.slug}-01.jpg`} ratio="1/1" tag={`Foto ${p.nama}.`} alt={p.nama} style={{ height: "100%", objectFit: "cover" }} />
-                <div style={{ padding: "1rem 1.2rem", display: "flex", flexDirection: "column", gap: ".3rem" }}>
-                  <span className="eyebrow on-cream" style={{ fontSize: ".68rem" }}>{tanggalLabel(k.iso)}</span>
-                  <strong style={{ fontFamily: "var(--font-head)", fontSize: "1.05rem" }}>{p.nama}</strong>
-                  <span style={{ fontSize: ".82rem", color: "var(--ink-soft)" }}>{k.hijri} &middot; {k.maskapai} &middot; {k.embarkasi}</span>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: ".3rem" }}>
-                    <span style={{ color: "var(--brand-deep)", fontFamily: "var(--font-head)", fontWeight: 600 }}>{rupiah(p.hargaMulai)}</span>
-                    <span className={`chip ${k.kuota <= 5 ? "chip-no" : "chip-yes"}`}>Sisa {k.kuota} kursi</span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        grouped.map((g) => (
+          <div key={g.key} style={{ marginBottom: "2.5rem" }}>
+            <h2 className="reveal" style={{ fontSize: "1.15rem", marginBottom: "1rem", textTransform: "capitalize" }}>{g.label}</h2>
+            <div className="snap-row cols-2 reveal">
+              {g.items.map((k, i) => {
+                const p = paketList.find((x) => x.slug === k.paketSlug);
+                if (!p) return null;
+                return (
+                  <Link key={i} href={`/paket/${p.slug}`} className="card" style={{ display: "grid", gridTemplateColumns: "120px 1fr", overflow: "hidden" }}>
+                    <Media media={`img/paket/${p.slug}-01.jpg`} ratio="1/1" tag={`Foto ${p.nama}.`} alt={p.nama} style={{ height: "100%", objectFit: "cover" }} />
+                    <div style={{ padding: "1rem 1.2rem", display: "flex", flexDirection: "column", gap: ".3rem" }}>
+                      <span className="eyebrow on-cream" style={{ fontSize: ".68rem" }}>{tanggalLabel(k.iso)}</span>
+                      <strong style={{ fontFamily: "var(--font-head)", fontSize: "1.05rem" }}>{p.nama}</strong>
+                      <span style={{ fontSize: ".82rem", color: "var(--ink-soft)" }}>{k.hijri} &middot; {k.maskapai} &middot; {k.embarkasi}</span>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: ".3rem" }}>
+                        <span style={{ color: "var(--brand-deep)", fontFamily: "var(--font-head)", fontWeight: 600 }}>{rupiah(p.hargaMulai)}</span>
+                        <span className={`chip ${k.kuota <= 5 ? "chip-no" : "chip-yes"}`}>Sisa {k.kuota} kursi</span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))
       )}
     </div>
   );
