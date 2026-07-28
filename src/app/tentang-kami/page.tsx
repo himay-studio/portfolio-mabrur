@@ -60,7 +60,7 @@ export default function TentangPage() {
       {/* STATS */}
       <section className="stats-band">
         <div className="wrap">
-          <div className="grid4 reveal">
+          <div className="snap-row cols-4 reveal">
             <div className="stat"><div className="stat-num">12<span className="gold">+</span></div><div className="stat-label">Tahun beroperasi</div></div>
             <div className="stat"><div className="stat-num">9.400<span className="gold">+</span></div><div className="stat-label">Jamaah terlayani</div></div>
             <div className="stat"><div className="stat-num">3</div><div className="stat-label">Kota: Jakarta, Bandung, Surabaya</div></div>
@@ -107,7 +107,7 @@ export default function TentangPage() {
           <p className="eyebrow on-cream">&#9670; Mitra Resmi</p>
           <h2 style={{ fontSize: "clamp(1.6rem,3vw,2.2rem)", marginTop: ".5rem" }}>Maskapai &amp; Hotel Partner</h2>
           <p className="lead center-narrow" style={{ marginInline: "auto" }}>Kami bekerja sama dengan maskapai dan hotel terverifikasi untuk kelancaran ibadah Anda.</p>
-          <div className="grid4 mt-8 reveal" style={{ marginTop: "2rem" }}>
+          <div className="snap-row cols-4 mt-8 reveal" style={{ marginTop: "2rem" }}>
             {["Saudia", "Garuda Indonesia", "Turkish Airlines", "Etihad", "Oman Air", "Maysan Al Mashaer 5\u2605", "Zowar Al Bait 4\u2605", "Swissotel Makkah 5\u2605"].map((m) => (
               <div key={m} className="card card-pad" style={{ fontFamily: "var(--font-head)", fontWeight: 600, textAlign: "center" }}>{m}</div>
             ))}

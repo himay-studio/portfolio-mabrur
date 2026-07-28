@@ -10,6 +10,18 @@
    cream = 15.8:1. All clear WCAG AA.
    ========================================================= */
 
+/* ============================================================
+   R46 PAGE TRANSITION, animated route change (never a hard cut)
+   ============================================================ */
+@keyframes page-enter{
+  from{ opacity:0; transform:translateY(10px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+.page-enter{ animation:page-enter .24s ease both; }
+@media (prefers-reduced-motion: reduce){
+  .page-enter{ animation:none; }
+}
+
 :root{
   /* Brand emerald (Madinah dome, trustworthy) */
   --powder:#DDE7DC;        /* soft sage tint, badges            */
@@ -403,10 +415,21 @@ img{ max-width:100%; display:block; }
   position:absolute; top:calc(100% + 6px); left:0; z-index:55;
   background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-lg);
   padding:1rem; width:min(340px, calc(100vw - 2rem));
+  max-width:calc(100vw - 2rem);
   display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden;
   transition:grid-template-rows .22s ease, opacity .16s ease, visibility .16s;
 }
 .dp.open .dp-panel{ grid-template-rows:1fr; opacity:1; visibility:visible; }
+/* R57/R19: left:0 anchors to the trigger's offset parent (.dp), not the
+   viewport, so a fixed 340px width can still push past the window even
+   with a 100vw clamp (measured: rect.right 385 vs innerWidth 375 on
+   /jadwal-keberangkatan/ and /paket/{slug}/, panel faded via
+   visibility:hidden but still contributing its layout box). Anchoring
+   left+right to .dp's own box (which itself always fits the viewport)
+   guarantees the panel can never escape the window, open or closed. */
+@media (max-width:640px){
+  .dp-panel{ left:1rem; right:1rem; width:auto; max-width:none; }
+}
 .dp-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:.7rem; }
 .dp-head .dp-nav{ background:none; border:1px solid var(--line); width:32px; height:32px; display:grid; place-items:center; cursor:pointer; color:var(--brand-deep); }
 .dp-head .dp-nav:hover{ background:var(--powder-soft); }
@@ -543,6 +566,14 @@ img{ max-width:100%; display:block; }
 .footer .foot-grid{ display:grid; gap:2.2rem; grid-template-columns:1fr; padding-block:3.4rem; }
 @media (min-width:768px){ .footer .foot-grid{ grid-template-columns:2fr 1fr 1fr 1.3fr; } }
 .footer .foot-brand .foot-logo{ height:48px; }
+/* R50: brand lockup tagline MUST be a block child, never inline next to the
+   wordmark (glued "MabrurUMROH & HAJI" if <small> stays display:inline). */
+.footer .brand-fallback{ display:flex; align-items:center; gap:.6rem; }
+.footer .brand-fallback .bf-word{ display:flex; flex-direction:column; line-height:1.15; }
+.footer .brand-fallback .bf-word small{
+  display:block; margin-top:.22rem; font-size:.6rem; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase;
+}
 .footer .foot-izin{ display:inline-flex; align-items:center; gap:.4rem; font-size:.74rem; color:var(--gold-soft); border:1px solid rgba(201,162,39,.4); padding:.4rem .6rem; margin-top:.7rem; }
 .footer .foot-bar{ border-top:1px solid rgba(255,255,255,.14); font-size:.78rem; color:rgba(255,255,255,.8); }
 .footer .foot-bar .wrap{ padding-block:1.1rem; display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; justify-content:space-between; align-items:center; }

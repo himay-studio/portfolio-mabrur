@@ -61,7 +61,7 @@ export default function HomePage() {
       {/* TRUST BAND */}
       <section className="trust-band">
         <div className="wrap">
-          <div className="trust-grid">
+          <div className="snap-row cols-4">
             <div className="trust-item">
               <span className="ti-ic" aria-hidden="true">&#9989;</span>
               <div>
@@ -105,7 +105,7 @@ export default function HomePage() {
               dan setiap musim.
             </p>
           </div>
-          <div className="grid3 mt-8 reveal" style={{ marginTop: "2rem" }}>
+          <div className="snap-row cols-3 mt-8 reveal" style={{ marginTop: "2rem" }}>
             {jenisUrutan.map((j) => {
               const ps = getPaketByJenis(j);
               if (ps.length === 0) return null;
@@ -154,7 +154,7 @@ export default function HomePage() {
       {/* STATS */}
       <section className="stats-band">
         <div className="wrap">
-          <div className="grid4 reveal">
+          <div className="snap-row cols-4 reveal">
             <div className="stat"><div className="stat-num">12<span className="gold">+</span></div><div className="stat-label">Tahun pengalaman</div></div>
             <div className="stat"><div className="stat-num">9.400<span className="gold">+</span></div><div className="stat-label">Jamaah terlayani</div></div>
             <div className="stat"><div className="stat-num">35</div><div className="stat-label">Max rombongan</div></div>
@@ -170,7 +170,7 @@ export default function HomePage() {
             <p className="eyebrow on-cream">&#9670; Kenapa Mabrur</p>
             <h2 style={{ marginTop: ".5rem", fontSize: "clamp(1.8rem,4vw,2.6rem)" }}>Amanah, Bukan Sekadar Travel</h2>
           </div>
-          <div className="grid3 mt-8 reveal" style={{ marginTop: "2rem" }}>
+          <div className="snap-row cols-3 mt-8 reveal" style={{ marginTop: "2rem" }}>
             {[
               { ic: "&#9770;", t: "Pembimbing Tersertifikasi", d: "Ustaz lulusan Kemenag mendampingi dari niat hingga tawaf wada. Bukan sekadar pemandu wisata." },
               { ic: "&#127976;", t: "Hotel Dekat Haram", d: "Bintang 3 hingga 5, jarak tempuh kaki kurang dari 500 meter. Ibadah lebih lama, lelah lebih sedikit." },

@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="foot-brand">
             <div className="brand-fallback" style={{ color: "#fff", fontSize: "1.4rem" }}>
               <span className="mihrab" style={{ color: "var(--gold)" }}>&#9770;</span>
-              <span>
+              <span className="bf-word">
                 Mabrur
                 <small style={{ color: "var(--gold-soft)" }}>UMROH &amp; HAJI</small>
               </span>

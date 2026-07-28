@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import ClientEffects from "@/components/ClientEffects";
+import PageTransition from "@/components/PageTransition";
 import WelcomeModal from "@/components/WelcomeModal";
 import FloatingCta from "@/components/FloatingCta";
 import { GtmBodyNoscript, MetaPixelScript } from "@/components/Analytics";
@@ -73,7 +74,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <CartProvider>
           <AnnouncementBar />
           <Header />
-          <main>{children}</main>
+          <main>
+            <PageTransition>{children}</PageTransition>
+          </main>
           <Footer />
           <WhatsAppFloat />
           <FloatingCta />
