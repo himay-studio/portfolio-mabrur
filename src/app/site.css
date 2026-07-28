@@ -628,6 +628,36 @@ img{ max-width:100%; display:block; }
 @media (prefers-reduced-motion:reduce){ .wm-overlay,.wm-panel{ transition:none; } }
 
 /* ============================================================
+   FLOATING CTA BANNER (R37) — bottom-LEFT, opposite the bottom-right
+   WhatsApp float, so the two tap targets never overlap.
+   ============================================================ */
+.fcta{
+  position:fixed; z-index:70; left:1.25rem; bottom:1.25rem; max-width:280px;
+  background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-lg);
+  padding:1.1rem 1.2rem 1.2rem; display:flex; flex-direction:column; gap:.7rem;
+  opacity:0; transform:translateY(16px); pointer-events:none;
+  transition:opacity .32s ease, transform .32s ease;
+}
+.fcta.in{ opacity:1; transform:none; pointer-events:auto; }
+.fcta-close{
+  position:absolute; top:.5rem; right:.5rem; width:28px; height:28px;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+  font-size:.85rem; line-height:1; cursor:pointer;
+}
+.fcta-close:hover{ background:var(--powder-soft); }
+.fcta-text{ font-weight:700; color:var(--ink); font-size:.95rem; padding-right:1.6rem; }
+.fcta-btn{ align-self:flex-start; }
+@media (max-width:480px){
+  /* Stays anchored bottom-LEFT (not full-width) so it never reaches under the
+     bottom-right WA float — a full-width bar at this breakpoint would collide
+     with it (R47/R52 no-overlap rule). */
+  .fcta{ left:.75rem; bottom:.75rem; max-width:calc(100vw - 6.5rem); padding:.9rem 1rem 1rem; }
+  .fcta-text{ font-size:.88rem; }
+}
+@media (prefers-reduced-motion:reduce){ .fcta{ transition:none; } }
+
+/* ============================================================
    MOTION, scroll reveal + reduced motion
    ============================================================ */
 .reveal{ opacity:0; transform:translateY(22px); transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }

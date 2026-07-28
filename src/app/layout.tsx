@@ -8,6 +8,9 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import ClientEffects from "@/components/ClientEffects";
 import WelcomeModal from "@/components/WelcomeModal";
+import FloatingCta from "@/components/FloatingCta";
+import { GtmBodyNoscript, MetaPixelScript } from "@/components/Analytics";
+import { GTM_ID } from "@/lib/analytics";
 import { CartProvider } from "@/components/cart/CartContext";
 import CartDrawer from "@/components/cart/CartDrawer";
 import CheckoutModal from "@/components/cart/CheckoutModal";
@@ -16,25 +19,31 @@ const fraunces = Fraunces({ subsets: ["latin"], weight: ["400", "500", "600", "7
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], display: "swap", variable: "--jakarta" });
 const amiri = Amiri({ subsets: ["arabic", "latin"], weight: ["400", "700"], display: "swap", variable: "--amiri" });
 
-const SITE = "https://himaystudio-portfolio-mabrur.pages.dev";
+// R40: portfolio URL references use the custom domain, never pages.dev.
+const SITE = "https://portfolio-mabrur.himaystudio.com";
 
+// R35: portfolio-branded meta override (self-canonical, Mabrur is a fictional
+// demo brand, not a live paying client). No em/en-dash (R11).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Mabrur Umroh & Haji, Menjadi Tamu Allah dengan Tenang",
+    default: "Mabrur - Portfolio Website by Himay Studio",
     template: "%s | Mabrur Umroh & Haji",
   },
   description:
-    "Mabrur Umroh & Haji, travel ibadah berizin Kemenag (PPIU U.556/2020, PIHK 716/2021). Rombongan kecil, pembimbing berpengalaman, hotel dekat Haram. Umroh Reguler, Plus, Ramadhan, Haji Plus, Wisata Religi.",
+    "Live preview website Mabrur. Proyek pembuatan website profesional oleh Himay Studio. Ingin buat web seperti ini? Hubungi kami.",
+  alternates: {
+    canonical: SITE,
+  },
   manifest: "/manifest.json",
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon-32.png", type: "image/png", sizes: "32x32" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "Mabrur Umroh & Haji, Menjadi Tamu Allah dengan Tenang",
+    title: "Mabrur - Portfolio Website by Himay Studio",
     description:
-      "Travel ibadah berizin Kemenag. Umroh & Haji Plus dengan rombongan kecil, pembimbing berpengalaman, hotel dekat Haram.",
+      "Live preview website Mabrur. Proyek pembuatan website profesional oleh Himay Studio. Ingin buat web seperti ini? Hubungi kami.",
     url: SITE,
     siteName: "Mabrur Umroh & Haji",
     images: [{ url: "/img/og.jpg", width: 1200, height: 630 }],
@@ -51,6 +60,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="id" className={`${fraunces.variable} ${jakarta.variable} ${amiri.variable}`}>
       <body>
+        {/* R36: GTM head snippet, placed as high as possible. Must live directly
+            in app/layout.tsx (Next's beforeInteractive contract), so it is not
+            extracted into Analytics.tsx like the other tracking scripts. */}
+        <Script id="gtm-head" strategy="beforeInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
+        <GtmBodyNoscript />
+        <MetaPixelScript />
         <Script id="himsso-config" strategy="beforeInteractive">{`window.HimaySsoConfig={endpoint:"https://himaystudio-sso.fahimafauziah0509.workers.dev"};`}</Script>
         <Script src="/himaystudio-sso.js" strategy="afterInteractive" />
         <CartProvider>
@@ -59,6 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main>{children}</main>
           <Footer />
           <WhatsAppFloat />
+          <FloatingCta />
           <ClientEffects />
           <CartDrawer />
           <WelcomeModal />
