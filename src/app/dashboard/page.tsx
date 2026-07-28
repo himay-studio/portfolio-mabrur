@@ -84,7 +84,7 @@ export default function DashboardPage() {
           </div>
 
           {/* QUICK ACTIONS */}
-          <div className="grid4 mt-8 reveal" style={{ marginTop: "2rem" }}>
+          <div className="snap-row cols-4 mt-8 reveal" style={{ marginTop: "2rem" }}>
             <Link href="/portal-jamaah" className="card card-pad" style={{ textAlign: "center" }}>
               <div style={{ fontSize: "1.8rem", color: "var(--gold)" }}>&#128179;</div>
               <strong>Pembayaran</strong>
