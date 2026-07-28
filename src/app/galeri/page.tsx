@@ -57,9 +57,9 @@ export default function GaleriPage() {
               </button>
             ))}
           </div>
-          <div className="reveal" style={{ columns: "3 280px", columnGap: "1rem" }}>
+          <div className="snap-masonry reveal">
             {shown.map((f, i) => (
-              <div key={i} style={{ breakInside: "avoid", marginBottom: "1rem" }}>
+              <div key={i}>
                 <Media
                   media={f.src}
                   ratio="4/3"

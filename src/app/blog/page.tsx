@@ -41,9 +41,9 @@ export default function BlogPage() {
           </Link>
 
           {/* MAIN + SIDEBAR */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "2rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: "2rem" }}>
             <div>
-              <div className="grid2 reveal">
+              <div className="snap-row cols-2 reveal">
                 {rest.map((a) => (
                   <Link key={a.slug} href={`/blog/${a.slug}`} className="card" style={{ overflow: "hidden", display: "flex", flexDirection: "column" }}>
                     <Media media={a.cover.replace(/^\//, "")} ratio="16/9" tag={`Cover ${a.judul}. Rasio 16:9.`} alt={a.judul} />
@@ -61,7 +61,7 @@ export default function BlogPage() {
             <aside>
               <div className="card card-pad reveal" style={{ position: "sticky", top: 96 }}>
                 <h3 style={{ fontSize: "1.05rem", marginBottom: ".8rem" }}>Artikel Lainnya</h3>
-                <div style={{ display: "grid", gap: ".8rem" }}>
+                <div className="snap-row">
                   {sidebar.map((a) => (
                     <Link key={a.slug} href={`/blog/${a.slug}`} style={{ display: "flex", gap: ".7rem", alignItems: "flex-start" }}>
                       <Media media={a.cover.replace(/^\//, "")} ratio="1/1" tag="" alt={a.judul} style={{ width: 56, height: 56, flex: "none" }} />

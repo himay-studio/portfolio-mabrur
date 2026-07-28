@@ -62,7 +62,7 @@ export default async function ArtikelPage({ params }: { params: Promise<{ slug: 
       <section className="section" style={{ background: "var(--powder-soft)", paddingTop: "3rem" }}>
         <div className="wrap">
           <h2 style={{ fontSize: "1.4rem", marginBottom: "1.2rem" }}>Artikel Lainnya</h2>
-          <div className="grid2 reveal">
+          <div className="snap-row cols-2 reveal">
             {related.map((r) => (
               <Link key={r.slug} href={`/blog/${r.slug}`} className="card" style={{ overflow: "hidden", display: "flex", flexDirection: "column" }}>
                 <Media media={r.cover.replace(/^\//, "")} ratio="16/9" tag="" alt={r.judul} />
