@@ -84,8 +84,10 @@ export default function Footer() {
       <div className="foot-bar">
         <div className="wrap">
           <span>
-            &copy; <span data-year>{new Date().getFullYear()}</span> Mabrur Umroh &amp; Haji. Demo
-            portfolio oleh himaystudio.com.
+            &copy; <span data-year>{new Date().getFullYear()}</span> Mabrur Umroh &amp; Haji.{" "}
+            <a href="https://himaystudio.com" target="_blank" rel="noopener">
+              Designed &amp; Developed by Himay Studio
+            </a>
           </span>
           <span style={{ color: "rgba(255,255,255,.6)" }}>Insya Allah, mabrur untuk setiap jamaah.</span>
         </div>
