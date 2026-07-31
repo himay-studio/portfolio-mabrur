@@ -11,7 +11,7 @@ import PageTransition from "@/components/PageTransition";
 import WelcomeModal from "@/components/WelcomeModal";
 import FloatingCta from "@/components/FloatingCta";
 import { GtmBodyNoscript, MetaPixelScript } from "@/components/Analytics";
-import { GTM_ID } from "@/lib/analytics";
+import { GTM_ID, PORTFOLIO_CATEGORY } from "@/lib/analytics";
 import { CartProvider } from "@/components/cart/CartContext";
 import CartDrawer from "@/components/cart/CartDrawer";
 import CheckoutModal from "@/components/cart/CheckoutModal";
@@ -64,8 +64,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* R36: GTM head snippet, placed as high as possible. Must live directly
             in app/layout.tsx (Next's beforeInteractive contract), so it is not
             extracted into Analytics.tsx like the other tracking scripts. */}
+        {/* HIM-356: push the classification dimension before the GTM loader
+            runs so any container variable reading it sees the value on the
+            very first event. Absent category means this push is skipped. */}
         <Script id="gtm-head" strategy="beforeInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+          {`${PORTFOLIO_CATEGORY ? `window.dataLayer=window.dataLayer||[];window.dataLayer.push({portfolio_category:${JSON.stringify(PORTFOLIO_CATEGORY)}});` : ""}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
         <GtmBodyNoscript />
         <MetaPixelScript />
