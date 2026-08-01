@@ -11,6 +11,7 @@ import PageTransition from "@/components/PageTransition";
 import WelcomeModal from "@/components/WelcomeModal";
 import FloatingCta from "@/components/FloatingCta";
 import { GtmBodyNoscript, MetaPixelScript } from "@/components/Analytics";
+import LeadTracking from "@/components/LeadTracking";
 import { GTM_ID, PORTFOLIO_CATEGORY } from "@/lib/analytics";
 import { CartProvider } from "@/components/cart/CartContext";
 import CartDrawer from "@/components/cart/CartDrawer";
@@ -72,6 +73,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </Script>
         <GtmBodyNoscript />
         <MetaPixelScript />
+        {/* HIM-360: wires the previously-dead trackEvent() Lead/Contact calls */}
+        <LeadTracking />
         <Script id="himsso-config" strategy="beforeInteractive">{`window.HimaySsoConfig={endpoint:"https://himaystudio-sso.fahimafauziah0509.workers.dev"};`}</Script>
         <Script src="/himaystudio-sso.js" strategy="afterInteractive" />
         <CartProvider>
